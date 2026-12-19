@@ -1,0 +1,54 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project-specific
+dataset/
+!dataset/.gitkeep
+data/processed/
+saved_models/
+outputs/
+new_test_images/*
+!new_test_images/.gitkeep
+static/uploads/
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints (keep best_model.keras via manual copy if needed)
+*_checkpoint.keras
+
+# Environment variables
+.env
+.env.local
+
+# Python
+*.so
+*.dylib

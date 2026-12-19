@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Grain Classification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🌾</span>
+                    <div>
+                        <h1>Grain Classification System</h1>
+                        <p class="subtitle">AI-Powered Deep Learning Classification</p>
+                    </div>
+                </div>
+                <div class="class-badges">
+                    <span class="badge">Rice</span>
+                    <span class="badge">Wheat</span>
+                    <span class="badge">Maize</span>
+                    <span class="badge">Barley</span>
+                    <span class="badge">Oats</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section card">
+                <h2>Upload Grain Image</h2>
+                <p class="section-desc">Upload a grain kernel image to classify it using our trained deep learning model.</p>
+
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📷</div>
+                    <p class="upload-text">Drag & drop an image here, or click to browse</p>
+                    <p class="upload-hint">Supports JPG, PNG, BMP (max 16 MB)</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="previewImage" alt="Preview">
+                    <button class="btn btn-secondary" id="clearBtn">Clear</button>
+                </div>
+
+                <button class="btn btn-primary" id="predictBtn" disabled>
+                    <span class="btn-text">Classify Grain</span>
+                    <span class="spinner" id="spinner" style="display: none;"></span>
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section card" id="resultsSection" style="display: none;">
+                <div class="success-banner" id="successBanner">
+                    ✅ Prediction completed successfully!
+                </div>
+
+                <div class="result-main">
+                    <div class="result-image">
+                        <img id="resultImage" alt="Classified grain">
+                    </div>
+                    <div class="result-details">
+                        <h2 id="predictedClass">—</h2>
+                        <div class="confidence-bar-container">
+                            <div class="confidence-label">
+                                <span>Confidence</span>
+                                <span id="confidenceValue">0%</span>
+                            </div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="probabilities">
+                    <h3>Class Probabilities</h3>
+                    <div id="probabilityBars"></div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <div class="error-banner" id="errorBanner" style="display: none;"></div>
+
+            <!-- History Section -->
+            <section class="history-section card">
+                <div class="history-header">
+                    <h2>Prediction History</h2>
+                    <button class="btn btn-secondary btn-sm" id="clearHistoryBtn">Clear History</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    {% if history %}
+                        {% for item in history %}
+                        <div class="history-item">
+                            <img src="{{ item.image_url }}" alt="{{ item.filename }}">
+                            <div class="history-info">
+                                <strong>{{ item.predicted_grain }}</strong>
+                                <span>{{ (item.confidence * 100) | round(1) }}% confidence</span>
+                                <small>{{ item.timestamp }}</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="empty-history">No predictions yet. Upload an image to get started.</p>
+                    {% endif %}
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>AI-Based Grain Classification System Using Deep Learning | College Mini Project</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

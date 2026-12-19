@@ -1,0 +1,7 @@
+# Place grain kernel images here for prediction testing.
+# Supported formats: JPG, PNG, BMP, WEBP
+#
+# Example usage:
+#   1. Copy unseen grain images into this folder
+#   2. Run: python predict.py
+#   3. Check outputs/prediction_results.csv for results
