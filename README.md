@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI-Based Grain Classification System Using Deep Learning
 
 A complete, production-quality machine learning project that classifies grain kernel images into five categories — **Rice**, **Wheat**, **Maize**, **Barley**, and **Oats** — using deep learning. Built for college mini-project demonstration with the full ML workflow from dataset collection to deployment.
@@ -296,3 +297,6 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 **College Mini Project — AI-Based Grain Classification System**
 
 Developed as a complete machine learning workflow demonstration covering dataset collection through model deployment.
+=======
+# Grain-classification-using-deep-learning
+>>>>>>> 0e2362ebed95d0006a88bd957a8caea3a091ef35
